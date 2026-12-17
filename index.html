@@ -538,6 +538,11 @@ nav a.active{background:rgba(255,122,0,.18);color:#fff}
 .dl b{display:block;line-height:1.3}
 .dl span{color:var(--muted);font-size:.9rem;font-weight:500}
 .dl .arr{margin-left:auto;color:var(--amber);font-weight:800;font-size:1.2rem;flex:none}
+.dl.pdf-download{cursor:pointer}
+.dl.busy{opacity:.75;pointer-events:none}
+.dl.busy .arr{animation:dlPulse 1s ease-in-out infinite}
+@keyframes dlPulse{50%{opacity:.3;transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.dl.busy .arr{animation:none}}
 .company-blocks{margin-top:64px;display:grid;gap:18px}
 .brand-duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .brand-card{border-radius:28px;padding:36px;position:relative;overflow:hidden}
@@ -712,10 +717,10 @@ nav a.active{background:rgba(255,122,0,.18);color:#fff}
   <p class="lead">The official APEX, Mr. Wheel and Trolley catalogue PDFs download directly — free, no form, no waiting. For the other series catalogues, tap a card and we will send the PDF on WhatsApp.</p>
  </div>
  <div class="dl-grid reveal">
-  <a class="dl glass" href="downloads/apex-catalogue.pdf" download="apex-catalogue.pdf"><span class="pdf">PDF</span><span><b>APEX Product Catalogue</b><span>Full APEX caster range · Download PDF</span></span><span class="arr">↓</span></a>
-  <a class="dl glass" href="downloads/mr-wheel-catalogue.pdf" download="mr-wheel-catalogue.pdf"><span class="pdf">PDF</span><span><b>Mr. Wheel Product Catalogue</b><span>Full Mr. Wheel range · Download PDF</span></span><span class="arr">↓</span></a>
+  <a class="dl glass pdf-download" href="#" data-pdf-src="downloads/apex-catalogue-1.b64 downloads/apex-catalogue-2.b64" data-pdf-name="apex-catalogue.pdf" aria-label="Download APEX Product Catalogue PDF"><span class="pdf">PDF</span><span><b>APEX Product Catalogue</b><span class="dl-desc">Full APEX caster range · Download PDF</span></span><span class="arr">↓</span></a>
+  <a class="dl glass pdf-download" href="#" data-pdf-src="downloads/mr-wheel-catalogue.b64" data-pdf-name="mr-wheel-catalogue.pdf" aria-label="Download Mr. Wheel Product Catalogue PDF"><span class="pdf">PDF</span><span><b>Mr. Wheel Product Catalogue</b><span class="dl-desc">Full Mr. Wheel range · Download PDF</span></span><span class="arr">↓</span></a>
   <a class="dl glass" href="https://wa.me/918882244440?text=Hello%20APEX%2C%20please%20send%20me%20the%20C-100%20Series%20catalogue%20PDF." target="_blank" rel="noopener"><span class="pdf">PDF</span><span><b>C-100 Series</b><span>Medium duty · 40–300 kg · Ask on WhatsApp</span></span><span class="arr">↓</span></a>
-  <a class="dl glass" href="downloads/trolley-catalogue.pdf" download="trolley-catalogue.pdf"><span class="pdf">PDF</span><span><b>Trolley Catalogue</b><span>Platform &amp; industrial trolleys · Download PDF</span></span><span class="arr">↓</span></a>
+  <a class="dl glass pdf-download" href="#" data-pdf-src="downloads/trolley-catalogue.b64" data-pdf-name="trolley-catalogue.pdf" aria-label="Download Trolley Catalogue PDF"><span class="pdf">PDF</span><span><b>Trolley Catalogue</b><span class="dl-desc">Platform &amp; industrial trolleys · Download PDF</span></span><span class="arr">↓</span></a>
   <a class="dl glass" href="https://wa.me/918882244440?text=Hello%20APEX%2C%20please%20send%20me%20the%20Mr.%20Wheel%20brochure%20PDF." target="_blank" rel="noopener"><span class="pdf">PDF</span><span><b>Mr. Wheel</b><span>Wheel range brochure · Ask on WhatsApp</span></span><span class="arr">↓</span></a>
   <a class="dl glass" href="https://wa.me/918882244440?text=Hello%20APEX%2C%20please%20send%20me%20the%20Hand%20Pallet%20Truck%20catalogue%20PDF." target="_blank" rel="noopener"><span class="pdf">PDF</span><span><b>Hand Pallet Truck</b><span>HPT range · Ask on WhatsApp</span></span><span class="arr">↓</span></a>
   <a class="dl glass" href="https://wa.me/918882244440?text=Hello%20APEX%2C%20please%20send%20me%20the%20Manual%20Stacker%20catalogue%20PDF." target="_blank" rel="noopener"><span class="pdf">PDF</span><span><b>Manual Stacker</b><span>Stacker range · Ask on WhatsApp</span></span><span class="arr">↓</span></a>
@@ -1208,6 +1213,51 @@ io.observe(document.getElementById('statement'));
   Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el)});
  }
 })();
+/* catalogue PDF downloads: PDFs ship as base64 text files in downloads/
+   (the APEX catalogue is split across two .b64 parts, fetched in order and
+   concatenated); decode to a PDF Blob and save it — no external site opens. */
+document.querySelectorAll('.pdf-download').forEach(function(btn){
+ btn.addEventListener('click',function(e){
+  e.preventDefault();
+  if(btn.classList.contains('busy'))return;
+  var desc=btn.querySelector('.dl-desc'),arr=btn.querySelector('.arr');
+  var origDesc=desc?desc.textContent:'',origArr=arr?arr.textContent:'↓';
+  function restore(msg,delay){
+   if(desc&&msg)desc.textContent=msg;
+   setTimeout(function(){
+    btn.classList.remove('busy');btn.removeAttribute('aria-busy');
+    if(desc)desc.textContent=origDesc;
+    if(arr)arr.textContent=origArr;
+   },delay);
+  }
+  btn.classList.add('busy');btn.setAttribute('aria-busy','true');
+  if(desc)desc.textContent='Downloading…';
+  if(arr)arr.textContent='↓';
+  var parts=btn.dataset.pdfSrc.split(/\s+/).filter(Boolean);
+  Promise.all(parts.map(function(src){
+   return fetch(src).then(function(res){
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    return res.text();
+   });
+  })).then(function(texts){
+   var b64=texts.join('');
+   var clean=b64.replace(/\s+/g,'');
+   if(!clean)throw new Error('empty file');
+   var bin=atob(clean),bytes=new Uint8Array(bin.length);
+   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+   var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+   var a=document.createElement('a');
+   a.href=url;a.download=btn.dataset.pdfName;
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(function(){URL.revokeObjectURL(url)},4000);
+   if(arr)arr.textContent='✓';
+   restore('Downloaded ✓',2500);
+  }).catch(function(){
+   if(arr)arr.textContent='!';
+   restore("Couldn't download — tap to try again, or ask on WhatsApp",4500);
+  });
+ });
+});
 /* gallery keyboard access */
 document.querySelectorAll('#galleryGrid figure').forEach(function(fig){
  fig.setAttribute('tabindex','0');fig.setAttribute('role','button');
