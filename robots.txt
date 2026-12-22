@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kshbharadwaj.github.io/Apex-Demo/sitemap.xml
