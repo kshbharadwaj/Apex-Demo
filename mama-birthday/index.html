@@ -52,7 +52,7 @@ body.decor .bunting{display:flex}
 .tile span{display:flex;justify-content:center;margin-bottom:8px}
 .progress{height:11px;background:#ffffff;border:1.5px solid #ffd9e6;border-radius:99px;overflow:hidden;margin:16px 2px;box-shadow:inset 0 2px 5px #c2185b22}
 .progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--rose));transition:width .7s cubic-bezier(.2,.9,.3,1)}
-.topbar{position:fixed;top:12px;right:12px;z-index:9;display:flex;gap:8px}
+.topbar{transition:opacity .6s}body:not(.lit) .topbar{opacity:.35;pointer-events:none}.topbar{position:fixed;top:12px;right:12px;z-index:9;display:flex;gap:8px}
 .icon{width:47px;height:47px;border-radius:50%;border:1.5px solid #ffffff55;background:#2a1240cc;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px #0006;transition:transform .15s}
 .icon:active{transform:scale(.92)}
 footer{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:14px 12px calc(12px + env(safe-area-inset-bottom));text-align:center;font-size:13.5px;font-weight:700;color:#cfc0f5;background:linear-gradient(transparent,#160a24e8 45%)}
@@ -68,7 +68,7 @@ body.lit footer{color:#8a3a63;background:linear-gradient(transparent,#fff1e2f2 4
 <div class="bunting" aria-hidden="true"><i style="background:#e8437a"></i><i style="background:#f5a623"></i><i style="background:#29b6f6"></i><i style="background:#66bb6a"></i><i style="background:#ab7be8"></i><i style="background:#ff8a50"></i><i style="background:#e8437a"></i><i style="background:#ffd76a"></i></div>
 <span class="pill" id="pill"></span>
 
-<section class="screen on" id="s0"><h1 id="darkTitle">Shhh…<br>It's dark here</h1><p class="sub" id="darkSub">Mama, someone made a whole birthday room just for you. Ready?</p><div class="card"><div class="big-icon moon" id="moonIcon"></div><p id="darkHint" style="color:#ffe9a8;font-weight:800;margin:6px 0 12px">Step 1 of 3 in the dark</p><button class="btn" onclick="darkNext()" id="darkBtn">Tap To Begin</button><button class="btn alt" onclick="nope(this)" id="darkAlt">No, keep it dark</button></div></section>
+<section class="screen on" id="s0"><h1 id="darkTitle">Shhh…<br>It's dark here</h1><p class="sub" id="darkSub">Mama, someone made a whole birthday room just for you. Ready?</p><div class="card"><div class="big-icon moon" id="moonIcon"></div><p id="darkHint" style="color:#ffe9a8;font-weight:800;margin:6px 0 12px">Step 1 of 3 in the dark</p><button class="btn" onclick="darkNext(event)" id="darkBtn">Tap To Begin</button><button class="btn alt" onclick="nope(event,this)" id="darkAlt">No, keep it dark</button></div></section>
 
 <section class="screen" id="s1"><h1>Happy Birthday<br>Mama!</h1><p class="sub">A birthday message was not enough… so Rudra built you a whole celebration.</p><div class="progress"><i id="bar"></i></div><div class="card"><div class="cake-wrap" data-cake="lit"></div>
 <button class="btn pink" onclick="decorate()" data-icon="balloon">Decorate The Room</button>
@@ -159,9 +159,24 @@ const darkSteps=[
 {title:'Found it!',sub:'Here is the switch, Mama. Now YOU turn on the lights!',hint:'Now turn on the lights',btn:'Turn On The Lights',alt:'One more second in the dark'}
 ];
 function renderDark(){const d=darkSteps[darkStep];$('darkTitle').innerHTML=d.title;$('darkSub').textContent=d.sub;$('darkHint').textContent=d.hint;$('darkBtn').innerHTML=(darkStep===3?I.bulb+' ':'')+d.btn;$('darkAlt').textContent=d.alt;const s=$('s0');s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
-function darkNext(){if(darkStep<3){darkStep++;renderDark();return}lights()}
-function lights(){document.body.classList.add('lit');burst(80);go(1);startMusic()}
-function nope(b){b.textContent=darkStep<3?'Take your time, Mama… the surprise is waiting':'Okay… but the cake is waiting!';setTimeout(renderDark,1400)}
+let nopeCount=0,lastDarkTap=0;
+const nopeMsgs=[
+'Are you sure, Mama? The cake is already waiting in the dark…',
+'The balloons are whispering, Mama. They want to come out!',
+'Shhh… can you hear the candles? They are asking for light.',
+'Mama, the confetti is getting bored in here!',
+'One small click on the golden button, Mama. That is all.',
+'The surprise has been hiding for so long, Mama…',
+'Even the moon is saying: turn on the lights, Mama!',
+'Okay Mama, take your time. We are not going anywhere.',
+'But the cake, Mama… the cake is looking at you.',
+'Last chance to stay in the dark, Mama. Ready?',
+'Fine, Mama, you win this round. The dark is yours!',
+'Whenever you are ready, Mama — click the golden button and the lights will come on!'];
+const nopeBtns=['Still keep it dark?','One more second…','Really, Mama?','Hmm, let me think…','Keep it dark again','Okay, one more…'];
+function darkNext(e){if(e)e.stopPropagation();const now=Date.now();if(now-lastDarkTap<650)return;lastDarkTap=now;if(darkStep<3){darkStep++;renderDark();return}lights()}
+function lights(){if(darkStep!==3||document.body.classList.contains('lit'))return;document.body.classList.add('lit');burst(80);go(1);startMusic()}
+function nope(e,b){if(e)e.stopPropagation();const msg=nopeMsgs[Math.min(nopeCount,nopeMsgs.length-1)];nopeCount++;$('darkSub').textContent=msg;$('darkHint').textContent=darkStep===3?'Still dark — click Turn On The Lights when ready':'Still dark, Mama — nothing opens from here';b.textContent=nopeBtns[(nopeCount-1)%nopeBtns.length];const h=$('darkHint');h.style.transition='none';h.style.transform='scale(1.12)';requestAnimationFrame(()=>{h.style.transition='transform .35s';h.style.transform='scale(1)'})}
 function decorate(){document.body.classList.add('decor');balloons();burst(60)}
 function balloonSVG(c){return `<svg viewBox="0 0 64 84"><path d="M32 3a24 27 0 0 1 24 27c0 17-14 27-20 32l3 6H25l3-6C22 57 8 47 8 30A24 27 0 0 1 32 3z" fill="${c}"/><ellipse cx="21" cy="22" rx="7" ry="12" fill="#ffffff" opacity=".45" transform="rotate(-18 21 22)"/><path d="M32 68c-4 5 4 7 0 13" fill="none" stroke="#8a6d8f" stroke-width="2"/></svg>`}
 function balloons(){const cols=['#e8437a','#f5a623','#29b6f6','#66bb6a','#ab7be8','#ff8a50'];for(let i=0;i<14;i++){let b=document.createElement('button');b.className='balloon';b.setAttribute('aria-label','Pop the balloon');b.innerHTML=balloonSVG(cols[i%cols.length]);b.style.left=(3+Math.random()*80)+'vw';b.style.animationDuration=(5.5+Math.random()*4)+'s';b.onclick=()=>{b.innerHTML=I.star('#f5a623').replace('21','54').replace('21','54');burst(18);setTimeout(()=>b.remove(),260)};document.body.appendChild(b);setTimeout(()=>b.remove(),10000)}}
