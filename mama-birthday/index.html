@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Happy Birthday Mama Ji 🎂</title><meta name="description" content="A special interactive birthday surprise for Mama Ji, made with love by Rudra."><meta property="og:title" content="Happy Birthday Mama Ji 🎂"><meta property="og:description" content="Tap to open your birthday surprise — lights, music, cake and a wish!"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Happy Birthday Mama 🎂</title><meta name="description" content="A special interactive birthday surprise for Mama, made with love by Rudra."><meta property="og:title" content="Happy Birthday Mama 🎂"><meta property="og:description" content="Tap to open your birthday surprise — lights, music, cake and a wish!"><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070812;color:#fff;overflow-x:hidden;min-height:100dvh}
 .bg{position:fixed;inset:0;background:radial-gradient(600px 400px at 20% 0%,#3b2a6d55,transparent),radial-gradient(700px 500px at 90% 100%,#b8860b33,transparent),linear-gradient(180deg,#070812,#10102a);transition:1s;z-index:0}
 body.lit .bg{background:radial-gradient(700px 450px at 50% -10%,#ffd76a55,transparent),radial-gradient(600px 500px at 0% 100%,#ff6a9d44,transparent),radial-gradient(600px 500px at 100% 90%,#4dc3ff33,transparent),linear-gradient(180deg,#141433,#241447)}
@@ -28,27 +28,27 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px;background:
 <div class="topbar"><button class="icon" id="musicBtn" aria-label="Music on or off">🎵</button><button class="icon" id="confettiBtn" aria-label="Confetti">🎉</button></div>
 <main>
 <div class="bunting" aria-hidden="true"><i style="background:#ff7eb6"></i><i style="background:#ffd76a"></i><i style="background:#4dc3ff"></i><i style="background:#8dff9a"></i><i style="background:#c39bff"></i><i style="background:#ff9a62"></i><i style="background:#ff7eb6"></i></div>
-<span class="pill">✨ A surprise for Mama Ji ✨</span>
+<span class="pill">✨ A surprise for Mama ✨</span>
 
-<section class="screen on" id="s0"><h1>Shhh…<br>It's dark here</h1><p class="sub">Mama Ji, someone made a whole birthday room for you. Ready?</p><div class="card"><div style="font-size:84px">🌙</div><button class="btn" onclick="lights()">💡 Turn On The Lights</button><button class="btn alt" onclick="nope(this)">No, रहने दो</button></div></section>
+<section class="screen on" id="s0"><h1>Shhh…<br>It's dark here</h1><p class="sub">Mama, someone made a whole birthday room for you. Ready?</p><div class="card"><div style="font-size:84px">🌙</div><button class="btn" onclick="lights()">💡 Turn On The Lights</button><button class="btn alt" onclick="nope(this)">No, रहने दो</button></div></section>
 
-<section class="screen" id="s1"><h1>Happy Birthday<br>Mama Ji! 🎂</h1><p class="sub">A birthday text wasn't enough… so Rudra built you a whole celebration.</p><div class="progress"><i id="bar"></i></div><div class="card"><div class="cake">🎂</div>
+<section class="screen" id="s1"><h1>Happy Birthday<br>Mama! 🎂</h1><p class="sub">A birthday text wasn't enough… so Rudra built you a whole celebration.</p><div class="progress"><i id="bar"></i></div><div class="card"><div class="cake">🎂</div>
 <button class="btn pink" onclick="decorate()">🎈 Decorate The Room</button>
 <button class="btn" onclick="go(2)">🕯️ Light The Candles</button>
 <div class="row"><button class="btn alt" onclick="balloons()">🎈 Balloons</button><button class="btn alt" onclick="burst(90)">🎉 Confetti</button></div></div></section>
 
-<section class="screen" id="s2"><h1>Light 'em up!</h1><p class="sub">Tap each candle to light it, Mama Ji.</p><div class="card"><div class="candles" id="candles"></div><div class="cake">🎂</div><p id="candleText">0 / 5 candles lit</p><button class="btn" id="wishBtn" disabled onclick="go(3)">✨ Make A Wish</button><button class="btn alt" onclick="go(1)">← Back</button></div></section>
+<section class="screen" id="s2"><h1>Light 'em up!</h1><p class="sub">Tap each candle to light it, Mama.</p><div class="card"><div class="candles" id="candles"></div><div class="cake">🎂</div><p id="candleText">0 / 5 candles lit</p><button class="btn" id="wishBtn" disabled onclick="go(3)">✨ Make A Wish</button><button class="btn alt" onclick="go(1)">← Back</button></div></section>
 
-<section class="screen" id="s3"><h1>Close your eyes…</h1><p class="sub">Make a big wish, Mama Ji. Then blow the candles out!</p><div class="card"><div style="font-size:84px">🌟</div><button class="btn pink" onclick="blowMic()">🎤 Blow Into The Mic</button><button class="btn" onclick="blowAll()">💨 Tap To Blow</button><p id="micText" class="sub"></p></div></section>
+<section class="screen" id="s3"><h1>Close your eyes…</h1><p class="sub">Make a big wish, Mama. Then blow the candles out!</p><div class="card"><div style="font-size:84px">🌟</div><button class="btn pink" onclick="blowMic()">🎤 Blow Into The Mic</button><button class="btn" onclick="blowAll()">💨 Tap To Blow</button><p id="micText" class="sub"></p></div></section>
 
 <section class="screen" id="s4"><h1>Wish Locked! 🔐</h1><p class="sub">May this year bring you health, success, laughter and everything you wished for.</p><div class="grid"><div class="tile"><span>💪</span>Good Health</div><div class="tile"><span>🏆</span>Big Success</div><div class="tile"><span>😄</span>Daily Laughter</div><div class="tile"><span>❤️</span>Family Love</div></div><div class="card"><button class="btn pink" onclick="go(5)">💌 Open Rudra's Letter</button><button class="btn alt" onclick="balloons();burst(120)">🎈 Party Again</button></div></section>
 
-<section class="screen" id="s5"><h1>For You, Mama Ji</h1><div class="card letter"><p><b>Happy Birthday, Mama Ji! 🎂</b></p><p>Aap sirf Mama nahi ho — aap inspiration ho. Aapki mehnat, aapka support aur aapka pyaar hamesha mere saath hai.</p><p>Main bas itna chahta hu ki aap hamesha healthy raho, khush raho, aur aapki har wish poori ho. Ye chhoti si website meri taraf se aapke liye ek bada sa hug hai. 🤗</p><p><b>— With lots of love, Rudra ❤️</b></p></div>
+<section class="screen" id="s5"><h1>For You, Mama</h1><div class="card letter"><p><b>Happy Birthday, Mama! 🎂</b></p><p>Aap sirf Mama nahi ho — aap inspiration ho. Aapki mehnat, aapka support aur aapka pyaar hamesha mere saath hai.</p><p>Main bas itna chahta hu ki aap hamesha healthy raho, khush raho, aur aapki har wish poori ho. Ye chhoti si website meri taraf se aapke liye ek bada sa hug hai. 🤗</p><p><b>— With lots of love, Rudra ❤️</b></p></div>
 <button class="btn pink" onclick="finale()">🎉 Grand Finale</button>
 <div class="row"><button class="btn alt" onclick="shareSite()">📲 Share</button><button class="btn alt" onclick="location.reload()">↺ Replay</button></div></section>
 
-<section class="screen" id="s6"><h1>Once Again,<br>Happy Birthday<br>Mama Ji! 🎉</h1><div class="cake">🎂</div><p class="sub">Keep smiling, keep shining. Love you Mama Ji! ❤️</p><button class="btn pink" onclick="burst(180);balloons()">🎉 More Confetti</button><button class="btn" onclick="shareSite()">📲 Send This Surprise</button><button class="btn alt" onclick="location.reload()">↺ Start Again</button></section>
-</main><footer>Made with ❤️ by Rudra for Mama Ji</footer>
+<section class="screen" id="s6"><h1>Once Again,<br>Happy Birthday<br>Mama! 🎉</h1><div class="cake">🎂</div><p class="sub">Keep smiling, keep shining. Love you Mama! ❤️</p><button class="btn pink" onclick="burst(180);balloons()">🎉 More Confetti</button><button class="btn" onclick="shareSite()">📲 Send This Surprise</button><button class="btn alt" onclick="location.reload()">↺ Start Again</button></section>
+</main><footer>Made with ❤️ by Rudra for Mama</footer>
 <script>
 const $=id=>document.getElementById(id);let step=0,lit=0,musicOn=false,audioCtx,musicTimer;
 for(let i=0;i<36;i++){let s=document.createElement('span');s.className='spark';s.textContent='✦';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'dvh';s.style.color=['#ffd76a','#ff7eb6','#8be9ff'][i%3];s.style.animationDelay=(Math.random()*2)+'s';document.body.appendChild(s)}
@@ -67,5 +67,5 @@ function startMusic(){if(musicOn)return;audioCtx=audioCtx||new(window.AudioConte
 $('musicBtn').onclick=()=>{if(musicOn){musicOn=false;clearTimeout(musicTimer);$('musicBtn').textContent='🎵'}else startMusic()};
 $('confettiBtn').onclick=()=>burst(100);
 function finale(){go(6);burst(200);balloons();setTimeout(()=>burst(140),900)}
-async function shareSite(){const data={title:'Happy Birthday Mama Ji 🎂',text:'Mama Ji, aapke liye ek birthday surprise hai! 🎂',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Link copied! 📲')}}catch(e){}}
+async function shareSite(){const data={title:'Happy Birthday Mama 🎂',text:'Mama, aapke liye ek birthday surprise hai! 🎂',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Link copied! 📲')}}catch(e){}}
 </script></body></html>
