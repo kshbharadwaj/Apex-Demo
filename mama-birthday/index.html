@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Happy Birthday Mama Ji 🎂</title><meta name="description" content="A special interactive birthday surprise for Mama Ji, made with love by Rudra."><meta property="og:title" content="Happy Birthday Mama Ji 🎂"><meta property="og:description" content="Tap to open your birthday surprise — lights, music, cake and a wish!"><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070812;color:#fff;overflow-x:hidden;min-height:100dvh}
+.bg{position:fixed;inset:0;background:radial-gradient(600px 400px at 20% 0%,#3b2a6d55,transparent),radial-gradient(700px 500px at 90% 100%,#b8860b33,transparent),linear-gradient(180deg,#070812,#10102a);transition:1s;z-index:0}
+body.lit .bg{background:radial-gradient(700px 450px at 50% -10%,#ffd76a55,transparent),radial-gradient(600px 500px at 0% 100%,#ff6a9d44,transparent),radial-gradient(600px 500px at 100% 90%,#4dc3ff33,transparent),linear-gradient(180deg,#141433,#241447)}
+main{position:relative;z-index:2;max-width:560px;margin:auto;padding:22px 18px 110px;text-align:center}
+.pill{display:inline-block;padding:7px 14px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff14;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(38px,11vw,64px);line-height:1.02;margin:18px 0 8px;background:linear-gradient(90deg,#ffe9a8,#ffb347,#ff7eb6,#8be9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#e8e6ff;font-size:17px;line-height:1.55;margin:8px auto 20px;max-width:440px}
+.card{background:#ffffff12;border:1px solid #ffffff26;border-radius:28px;padding:22px 18px;backdrop-filter:blur(10px);box-shadow:0 24px 60px #0008}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:16px 20px;margin:12px 0;font-size:17px;font-weight:800;cursor:pointer;color:#221100;background:linear-gradient(90deg,#ffd76a,#ffb347);box-shadow:0 10px 26px #ffb34755;transition:.2s}
+.btn:active{transform:scale(.97)}.btn.alt{background:#ffffff1c;color:#fff;border:1px solid #ffffff3a;box-shadow:none}.btn.pink{background:linear-gradient(90deg,#ff7eb6,#ff9a62);color:#fff}.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row .btn{margin:0}
+.screen{display:none;animation:pop .55s ease}.screen.on{display:block}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.bunting{display:none;justify-content:center;gap:6px;margin:4px 0 10px}.bunting i{width:26px;height:34px;clip-path:polygon(0 0,100% 0,50% 100%);animation:sway 2.4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+body.decor .bunting{display:flex}
+.cake{font-size:118px;line-height:1.15;filter:drop-shadow(0 18px 28px #0009);animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px)}}
+.candles{display:flex;justify-content:center;gap:14px;font-size:42px;min-height:58px}.candle{opacity:.28;filter:grayscale(1);transition:.3s;cursor:pointer;background:none;border:0;padding:2px}.candle.lit{opacity:1;filter:none;transform:scale(1.12)}
+.balloon{position:fixed;bottom:-90px;font-size:52px;z-index:3;cursor:pointer;animation:rise linear forwards;background:none;border:0}@keyframes rise{to{transform:translateY(-115dvh) rotate(12deg)}}
+.confetti{position:fixed;top:-14px;z-index:5;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110dvh) rotate(720deg);opacity:.9}}
+.letter{text-align:left;font-size:17px;line-height:1.7;color:#fff7e6}.letter b{color:#ffd76a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.tile{background:#ffffff14;border:1px solid #ffffff26;border-radius:20px;padding:18px 10px;font-weight:700}.tile span{display:block;font-size:34px;margin-bottom:6px}
+.progress{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:16px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd76a,#ff7eb6);transition:.6s}
+.topbar{position:fixed;top:12px;right:12px;z-index:9;display:flex;gap:8px}.icon{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff3a;background:#0008;color:#fff;font-size:20px;cursor:pointer}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px;background:linear-gradient(transparent,#070812dd 40%);text-align:center;color:#cfc9ff;font-size:13px}
+.spark{position:fixed;z-index:1;pointer-events:none;animation:tw 2.6s ease-in-out infinite}@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body><div class="bg"></div>
+<div class="topbar"><button class="icon" id="musicBtn" aria-label="Music on or off">🎵</button><button class="icon" id="confettiBtn" aria-label="Confetti">🎉</button></div>
+<main>
+<div class="bunting" aria-hidden="true"><i style="background:#ff7eb6"></i><i style="background:#ffd76a"></i><i style="background:#4dc3ff"></i><i style="background:#8dff9a"></i><i style="background:#c39bff"></i><i style="background:#ff9a62"></i><i style="background:#ff7eb6"></i></div>
+<span class="pill">✨ A surprise for Mama Ji ✨</span>
+
+<section class="screen on" id="s0"><h1>Shhh…<br>It's dark here</h1><p class="sub">Mama Ji, someone made a whole birthday room for you. Ready?</p><div class="card"><div style="font-size:84px">🌙</div><button class="btn" onclick="lights()">💡 Turn On The Lights</button><button class="btn alt" onclick="nope(this)">No, रहने दो</button></div></section>
+
+<section class="screen" id="s1"><h1>Happy Birthday<br>Mama Ji! 🎂</h1><p class="sub">A birthday text wasn't enough… so Rudra built you a whole celebration.</p><div class="progress"><i id="bar"></i></div><div class="card"><div class="cake">🎂</div>
+<button class="btn pink" onclick="decorate()">🎈 Decorate The Room</button>
+<button class="btn" onclick="go(2)">🕯️ Light The Candles</button>
+<div class="row"><button class="btn alt" onclick="balloons()">🎈 Balloons</button><button class="btn alt" onclick="burst(90)">🎉 Confetti</button></div></div></section>
+
+<section class="screen" id="s2"><h1>Light 'em up!</h1><p class="sub">Tap each candle to light it, Mama Ji.</p><div class="card"><div class="candles" id="candles"></div><div class="cake">🎂</div><p id="candleText">0 / 5 candles lit</p><button class="btn" id="wishBtn" disabled onclick="go(3)">✨ Make A Wish</button><button class="btn alt" onclick="go(1)">← Back</button></div></section>
+
+<section class="screen" id="s3"><h1>Close your eyes…</h1><p class="sub">Make a big wish, Mama Ji. Then blow the candles out!</p><div class="card"><div style="font-size:84px">🌟</div><button class="btn pink" onclick="blowMic()">🎤 Blow Into The Mic</button><button class="btn" onclick="blowAll()">💨 Tap To Blow</button><p id="micText" class="sub"></p></div></section>
+
+<section class="screen" id="s4"><h1>Wish Locked! 🔐</h1><p class="sub">May this year bring you health, success, laughter and everything you wished for.</p><div class="grid"><div class="tile"><span>💪</span>Good Health</div><div class="tile"><span>🏆</span>Big Success</div><div class="tile"><span>😄</span>Daily Laughter</div><div class="tile"><span>❤️</span>Family Love</div></div><div class="card"><button class="btn pink" onclick="go(5)">💌 Open Rudra's Letter</button><button class="btn alt" onclick="balloons();burst(120)">🎈 Party Again</button></div></section>
+
+<section class="screen" id="s5"><h1>For You, Mama Ji</h1><div class="card letter"><p><b>Happy Birthday, Mama Ji! 🎂</b></p><p>Aap sirf Mama nahi ho — aap inspiration ho. Aapki mehnat, aapka support aur aapka pyaar hamesha mere saath hai.</p><p>Main bas itna chahta hu ki aap hamesha healthy raho, khush raho, aur aapki har wish poori ho. Ye chhoti si website meri taraf se aapke liye ek bada sa hug hai. 🤗</p><p><b>— With lots of love, Rudra ❤️</b></p></div>
+<button class="btn pink" onclick="finale()">🎉 Grand Finale</button>
+<div class="row"><button class="btn alt" onclick="shareSite()">📲 Share</button><button class="btn alt" onclick="location.reload()">↺ Replay</button></div></section>
+
+<section class="screen" id="s6"><h1>Once Again,<br>Happy Birthday<br>Mama Ji! 🎉</h1><div class="cake">🎂</div><p class="sub">Keep smiling, keep shining. Love you Mama Ji! ❤️</p><button class="btn pink" onclick="burst(180);balloons()">🎉 More Confetti</button><button class="btn" onclick="shareSite()">📲 Send This Surprise</button><button class="btn alt" onclick="location.reload()">↺ Start Again</button></section>
+</main><footer>Made with ❤️ by Rudra for Mama Ji</footer>
+<script>
+const $=id=>document.getElementById(id);let step=0,lit=0,musicOn=false,audioCtx,musicTimer;
+for(let i=0;i<36;i++){let s=document.createElement('span');s.className='spark';s.textContent='✦';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'dvh';s.style.color=['#ffd76a','#ff7eb6','#8be9ff'][i%3];s.style.animationDelay=(Math.random()*2)+'s';document.body.appendChild(s)}
+function go(n){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));$('s'+n).classList.add('on');step=n;$('bar').style.width=(n*18)+'%';window.scrollTo({top:0,behavior:'smooth'})}
+function lights(){document.body.classList.add('lit');burst(70);go(1);startMusic()}
+function nope(b){b.textContent='Are you sure? 🥺 Tap lights wala!';b.onclick=lights}
+function decorate(){document.body.classList.add('decor');balloons();burst(60)}
+function balloons(){const e=['🎈','🎈','🪩','🎈','⭐'];for(let i=0;i<14;i++){let b=document.createElement('button');b.className='balloon';b.textContent=e[i%e.length];b.style.left=(Math.random()*88)+'vw';b.style.animationDuration=(5+Math.random()*4)+'s';b.onclick=()=>{b.textContent='💥';burst(18);setTimeout(()=>b.remove(),250)};document.body.appendChild(b);setTimeout(()=>b.remove(),9500)}}
+function burst(n){const c=['#ffd76a','#ff7eb6','#4dc3ff','#8dff9a','#c39bff','#ff9a62'];for(let i=0;i<n;i++){let d=document.createElement('i');d.className='confetti';let s=6+Math.random()*8;d.style.width=s+'px';d.style.height=(s*.55)+'px';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.borderRadius=Math.random()>.5?'50%':'2px';d.style.animationDuration=(2.2+Math.random()*2.4)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
+const cw=$('candles');for(let i=0;i<5;i++){let b=document.createElement('button');b.className='candle';b.textContent='🕯️';b.setAttribute('aria-label','Light candle '+(i+1));b.onclick=()=>{if(!b.classList.contains('lit')){b.classList.add('lit');lit++;$('candleText').textContent=lit+' / 5 candles lit';if(lit===5){$('wishBtn').disabled=false;burst(50)}}};cw.appendChild(b)}
+function blowAll(){document.querySelectorAll('.candle').forEach(c=>c.classList.remove('lit'));burst(160);balloons();setTimeout(()=>go(4),700)}
+async function blowMic(){try{$('micText').textContent='Listening… blow now! 💨';const stream=await navigator.mediaDevices.getUserMedia({audio:true});const ctx=new AudioContext(),src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);const data=new Uint8Array(an.frequencyBinCount);let hits=0;const check=()=>{an.getByteFrequencyData(data);let avg=data.reduce((a,b)=>a+b,0)/data.length;if(avg>55)hits++;if(hits>6){stream.getTracks().forEach(t=>t.stop());blowAll();return}requestAnimationFrame(check)};check();setTimeout(()=>{if(step===3)$('micText').textContent='Mic se nahi hua? Tap To Blow dabao 😄'},6000)}catch(e){$('micText').textContent='Mic permission nahi mili — Tap To Blow dabao 😄'}}
+function note(f,t,d){let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+d+.05)}
+function song(){if(!musicOn)return;const seq=[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,1.75],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,1.75],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,1.75],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];let t=audioCtx.currentTime+.05;seq.forEach(([f,d])=>{note(f,t,d*.42);t+=d*.45});musicTimer=setTimeout(song,(t-audioCtx.currentTime)*1000+800)}
+function startMusic(){if(musicOn)return;audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();musicOn=true;$('musicBtn').textContent='🔊';song()}
+$('musicBtn').onclick=()=>{if(musicOn){musicOn=false;clearTimeout(musicTimer);$('musicBtn').textContent='🎵'}else startMusic()};
+$('confettiBtn').onclick=()=>burst(100);
+function finale(){go(6);burst(200);balloons();setTimeout(()=>burst(140),900)}
+async function shareSite(){const data={title:'Happy Birthday Mama Ji 🎂',text:'Mama Ji, aapke liye ek birthday surprise hai! 🎂',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Link copied! 📲')}}catch(e){}}
+</script></body></html>
