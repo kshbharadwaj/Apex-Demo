@@ -68,7 +68,7 @@ body.lit footer{color:#8a3a63;background:linear-gradient(transparent,#fff1e2f2 4
 <div class="bunting" aria-hidden="true"><i style="background:#e8437a"></i><i style="background:#f5a623"></i><i style="background:#29b6f6"></i><i style="background:#66bb6a"></i><i style="background:#ab7be8"></i><i style="background:#ff8a50"></i><i style="background:#e8437a"></i><i style="background:#ffd76a"></i></div>
 <span class="pill" id="pill"></span>
 
-<section class="screen on" id="s0"><h1>Shhh…<br>It's dark here</h1><p class="sub">Mama, someone made a whole birthday room just for you. Ready?</p><div class="card"><div class="big-icon moon" id="moonIcon"></div><button class="btn" onclick="lights()" id="lightsBtn"></button><button class="btn alt" onclick="nope(this)">No, keep it dark</button></div></section>
+<section class="screen on" id="s0"><h1 id="darkTitle">Shhh…<br>It's dark here</h1><p class="sub" id="darkSub">Mama, someone made a whole birthday room just for you. Ready?</p><div class="card"><div class="big-icon moon" id="moonIcon"></div><p id="darkHint" style="color:#ffe9a8;font-weight:800;margin:6px 0 12px">Step 1 of 3 in the dark</p><button class="btn" onclick="darkNext()" id="darkBtn">Tap To Begin</button><button class="btn alt" onclick="nope(this)" id="darkAlt">No, keep it dark</button></div></section>
 
 <section class="screen" id="s1"><h1>Happy Birthday<br>Mama!</h1><p class="sub">A birthday message was not enough… so Rudra built you a whole celebration.</p><div class="progress"><i id="bar"></i></div><div class="card"><div class="cake-wrap" data-cake="lit"></div>
 <button class="btn pink" onclick="decorate()" data-icon="balloon">Decorate The Room</button>
@@ -104,7 +104,7 @@ share:c=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="${c}"><path d="M
 heart:(c,s=15)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}" style="vertical-align:-2px"><path d="M12 21s-8-5-10-9C.5 8 3 4.5 6.5 4.5c2 0 3.7 1.2 5.5 3.4 1.8-2.2 3.5-3.4 5.5-3.4C21 4.5 23.5 8 22 12c-2 4-10 9-10 9z"/></svg>`};
 $('musicBtn').innerHTML=I.music('#fff');$('confettiBtn').innerHTML=I.star('#ffd76a');
 $('pill').innerHTML=I.sparkle('#f5a623')+' A surprise for Mama '+I.sparkle('#f5a623');
-$('moonIcon').innerHTML=I.moon;$('lightsBtn').innerHTML=I.bulb+' Turn On The Lights';
+$('moonIcon').innerHTML=I.moon;
 $('foot').innerHTML='Made with '+I.heart('#e8437a')+' by Rudra for Mama';
 document.querySelectorAll('[data-icon]').forEach(b=>{const k=b.dataset.icon;const c=b.classList.contains('pink')?'#fff':b.classList.contains('alt')?'#e8437a':'#7a4a00';b.innerHTML=(I[k]?I[k](c):'')+'<span>'+b.textContent+'</span>'});
 const tiles=[['#2e9e5b','M12 21c-5-3.5-8-7-8-11a8 8 0 0 1 16 0c0 4-3 7.5-8 11zm0-18a3 3 0 0 1 3 3h-6a3 3 0 0 1 3-3z','Good Health'],['#d99a06','M5 3h14v2h3v4a5 5 0 0 1-5 5h-.4A6 6 0 0 1 13 17.9V20h4v2H7v-2h4v-2.1A6 6 0 0 1 7.4 14H7a5 5 0 0 1-5-5V5h3zm14 4v4.5A3 3 0 0 0 21 9V7zm-14 0H3v2a3 3 0 0 0 2 2.5z','Big Success'],['#f0762b','M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zM8.2 10.2a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2zm7.6 0a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2zM12 18.2a6.2 6.2 0 0 1-5.2-3.1h10.4A6.2 6.2 0 0 1 12 18.2z','Daily Laughter'],['#e8437a','M12 21s-8-5-10-9C.5 8 3 4.5 6.5 4.5c2 0 3.7 1.2 5.5 3.4 1.8-2.2 3.5-3.4 5.5-3.4C21 4.5 23.5 8 22 12c-2 4-10 9-10 9z','Family Love']];
@@ -151,8 +151,17 @@ renderCandles();
 function lightCandle(i){if(litArr[i])return;litArr[i]=true;renderCandles();const n=litArr.filter(Boolean).length;$('candleText').textContent=n+' / 5 candles lit';burst(14);if(n===5){$('wishBtn').disabled=false;burst(70);$('candleText').textContent='All 5 candles lit! Now make a wish.'}}
 for(let i=0;i<16;i++){let s=document.createElement('span');s.className='spark';s.innerHTML=I.sparkle(['#f5a623','#e8437a','#29b6f6'][i%3]);s.style.left=(3+Math.random()*92)+'vw';s.style.top=(4+Math.random()*90)+'dvh';s.style.opacity=.75;s.style.animationDelay=(Math.random()*2)+'s';document.body.appendChild(s)}
 function go(n){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));$('s'+n).classList.add('on');step=n;$('bar').style.width=(n*18)+'%';window.scrollTo({top:0,behavior:'smooth'})}
+let darkStep=0;
+const darkSteps=[
+{title:'Shhh…<br>It\'s dark here',sub:'Mama, someone made a whole birthday room just for you. Ready?',hint:'Step 1 of 3 in the dark',btn:'Tap To Begin',alt:'No, keep it dark'},
+{title:'Are you sure?',sub:'It is still dark, Mama. Something is hidden in this room… tap again to walk in.',hint:'Step 2 of 3 in the dark',btn:'Yes, I Am Sure',alt:'Wait, let me think'},
+{title:'Almost there…',sub:'Still dark! Can you feel it? One last tap will find the light switch.',hint:'Step 3 of 3 in the dark',btn:'Find The Light Switch',alt:'Not yet'},
+{title:'Found it!',sub:'Here is the switch, Mama. Now YOU turn on the lights!',hint:'Now turn on the lights',btn:'Turn On The Lights',alt:'One more second in the dark'}
+];
+function renderDark(){const d=darkSteps[darkStep];$('darkTitle').innerHTML=d.title;$('darkSub').textContent=d.sub;$('darkHint').textContent=d.hint;$('darkBtn').innerHTML=(darkStep===3?I.bulb+' ':'')+d.btn;$('darkAlt').textContent=d.alt;const s=$('s0');s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
+function darkNext(){if(darkStep<3){darkStep++;renderDark();return}lights()}
 function lights(){document.body.classList.add('lit');burst(80);go(1);startMusic()}
-function nope(b){b.textContent='Are you sure? Tap the lights button!';b.onclick=lights}
+function nope(b){b.textContent=darkStep<3?'Take your time, Mama… the surprise is waiting':'Okay… but the cake is waiting!';setTimeout(renderDark,1400)}
 function decorate(){document.body.classList.add('decor');balloons();burst(60)}
 function balloonSVG(c){return `<svg viewBox="0 0 64 84"><path d="M32 3a24 27 0 0 1 24 27c0 17-14 27-20 32l3 6H25l3-6C22 57 8 47 8 30A24 27 0 0 1 32 3z" fill="${c}"/><ellipse cx="21" cy="22" rx="7" ry="12" fill="#ffffff" opacity=".45" transform="rotate(-18 21 22)"/><path d="M32 68c-4 5 4 7 0 13" fill="none" stroke="#8a6d8f" stroke-width="2"/></svg>`}
 function balloons(){const cols=['#e8437a','#f5a623','#29b6f6','#66bb6a','#ab7be8','#ff8a50'];for(let i=0;i<14;i++){let b=document.createElement('button');b.className='balloon';b.setAttribute('aria-label','Pop the balloon');b.innerHTML=balloonSVG(cols[i%cols.length]);b.style.left=(3+Math.random()*80)+'vw';b.style.animationDuration=(5.5+Math.random()*4)+'s';b.onclick=()=>{b.innerHTML=I.star('#f5a623').replace('21','54').replace('21','54');burst(18);setTimeout(()=>b.remove(),260)};document.body.appendChild(b);setTimeout(()=>b.remove(),10000)}}
